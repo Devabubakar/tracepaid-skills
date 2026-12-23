@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Devabubakar/tracepaid",
+  "title": "Tracepaid",
+  "description": "Agent-first web analytics: ask what brings paying customers, install tracking, mark launches.",
+  "version": "1.2.0",
+  "websiteUrl": "https://tracepaid.com/mcp",
+  "repository": {
+    "url": "https://github.com/Devabubakar/tracepaid-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.tracepaid.com/mcp"
+    }
+  ]
+}
