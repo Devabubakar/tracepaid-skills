@@ -16,9 +16,10 @@ The proxy must forward the visitor's IP and location in trusted headers and prov
 ```ts
 const TRACEPAID = "https://app.tracepaid.com";
 async function analyticsProxy(req: Request, env: { TP_PROXY_SECRET: string }): Promise<Response> {
-  const path = new URL(req.url).pathname.slice("/_a".length); // "/s.js", "/u.js" or "/e"
-  if (path === "/s.js" || path === "/u.js") return fetch(TRACEPAID + path, { cf: { cacheTtl: 3600, cacheEverything: true } });
-  if (path !== "/e" || (req.method !== "POST" && req.method !== "OPTIONS")) return new Response("Not found", { status: 404 });
+  const url = new URL(req.url);
+  const path = url.pathname.slice("/_a".length); // "/s.js", "/r.js", "/u.js", "/e" or "/r"
+  if (["/s.js", "/r.js", "/u.js"].includes(path)) return fetch(TRACEPAID + path, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (path !== "/e" && path !== "/r") return new Response("Not found", { status: 404 }); // page views, session recordings
   const cf = (req as any).cf ?? {};
   const h = new Headers({ "content-type": "text/plain", "user-agent": req.headers.get("user-agent") ?? "" });
   h.set("x-tp-proxy", env.TP_PROXY_SECRET);
@@ -27,7 +28,8 @@ async function analyticsProxy(req: Request, env: { TP_PROXY_SECRET: string }): P
   if (cf.region) h.set("x-tp-region", encodeURIComponent(cf.region));
   if (cf.city) h.set("x-tp-city", encodeURIComponent(cf.city));
   if (cf.latitude && cf.longitude) (h.set("x-tp-lat", cf.latitude), h.set("x-tp-lon", cf.longitude));
-  return fetch(TRACEPAID + "/e", { method: req.method, headers: h, body: req.method === "POST" ? req.body : undefined });
+  // The answer goes back as it is: a 200 tells s.js to load the session recorder.
+  return fetch(TRACEPAID + path + url.search, { method: req.method, headers: h, body: req.method === "POST" ? req.body : undefined });
 }
 ```
 

@@ -5,7 +5,7 @@ description: Answers website growth questions from Tracepaid analytics through i
 
 # Tracepaid analyst
 
-Answer with the user's own numbers, read live through the Tracepaid MCP tools (`list_sites`, `get_overview`, `get_breakdown`, …). If they are not connected, connect them: `claude mcp add --transport http tracepaid https://app.tracepaid.com/mcp`, then `/mcp` to sign in (any MCP client takes the same URL). Read only is enough for every report; notes, links and funnel changes need write access.
+Answer with the user's own numbers, read live through the Tracepaid MCP tools (`list_sites`, `get_overview`, `get_breakdown`, …). If they are not connected, add the server `https://app.tracepaid.com/mcp` in your client and sign in (Claude Code: `claude mcp add --transport http tracepaid https://app.tracepaid.com/mcp`, then `/mcp`). Read only is enough for every report; notes, links and funnel changes need write access.
 
 ## Ground rules
 
