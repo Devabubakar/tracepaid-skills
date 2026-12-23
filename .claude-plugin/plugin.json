@@ -1,0 +1,21 @@
+{
+  "name": "tracepaid",
+  "description": "See what brings paying customers, from your own Tracepaid data. Connects the Tracepaid MCP server and adds skills to install tracking, answer growth questions and move from DataFast.",
+  "version": "1.2.0",
+  "author": {
+    "name": "Tracepaid",
+    "email": "support@tracepaid.com",
+    "url": "https://tracepaid.com"
+  },
+  "homepage": "https://tracepaid.com/mcp",
+  "repository": "https://github.com/Devabubakar/tracepaid-skills",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "mcp",
+    "revenue",
+    "attribution",
+    "web-analytics"
+  ],
+  "privacyPolicyUrl": "https://tracepaid.com/privacy/"
+}

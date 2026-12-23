@@ -1,0 +1,14 @@
+{
+  "name": "tracepaid",
+  "description": "Tracepaid for Claude Code",
+  "owner": {
+    "name": "Tracepaid"
+  },
+  "plugins": [
+    {
+      "name": "tracepaid",
+      "source": "./",
+      "description": "See what brings paying customers, from your own Tracepaid data. Connects the Tracepaid MCP server and adds skills to install tracking, answer growth questions and move from DataFast."
+    }
+  ]
+}

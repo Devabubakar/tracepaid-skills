@@ -1,0 +1,10 @@
+{
+  "name": "tracepaid",
+  "version": "1.2.0",
+  "description": "Agent-first web analytics: ask what brings paying customers, install tracking, mark launches.",
+  "mcpServers": {
+    "tracepaid": {
+      "httpUrl": "https://app.tracepaid.com/mcp"
+    }
+  }
+}

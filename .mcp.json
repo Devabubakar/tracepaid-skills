@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tracepaid": {
+      "type": "http",
+      "url": "https://app.tracepaid.com/mcp"
+    }
+  }
+}
